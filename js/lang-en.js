@@ -369,6 +369,8 @@ export default {
     'ปวช.': 'Vocational certificate',
     '— = ไม่ทราบจำนวนนักเรียน': '— = students unknown',
     'CityMETER School 2569': 'CityMETER School 2026',
+    // Students over time (TS-10): the section heading; its readings come from js/shell/trend.js in the page's language
+    'นักเรียนตามเวลา': 'Students over time',
     'สช. (OPEC)': 'OPEC',
     'สมศ. (ONESQA)': 'ONESQA',
     'CityMETER School (ชุดข้อมูลโรงเรียนของ CityMETER production ปี 2569)': 'CityMETER School (the school dataset of CityMETER production, 2026)',

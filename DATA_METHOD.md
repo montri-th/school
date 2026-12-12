@@ -21,6 +21,7 @@ are fixtures, not constants.
 - **ค่าเรียนต่อปี** = ค่าเรียน (tuition) บาท/คน/ปี ตามประกาศของโรงเรียน สำหรับชั้นและปีการศึกษาที่ประกาศ ไม่รวมค่าธรรมเนียมอื่น ไม่ใช่ค่าใช้จ่ายทั้งปี ระดับราคา หรือระดับคุณภาพ แสดงรายโรงเรียนเท่านั้น ไม่รวมหรือเฉลี่ยข้ามโรงเรียน ประกาศที่ทีมวิจัยเก็บสำเนาไว้ในพื้นที่ส่วนตัวไม่มีลิงก์ (6 แห่ง) โรงเรียนที่ไม่มีค่าเรียนในชุดข้อมูลไม่ได้แปลว่าเรียนฟรี — ส่วนใหญ่ยังไม่ได้สำรวจ
 - **ผลประเมินภายนอก** = ผลประเมินของ สมศ. (ONESQA) ที่ชีตเลือก ปีงบ 2564–2567 ข้อความตามต้นทาง พร้อมปี ไม่ใช่ระดับคุณภาพวันนี้หรืออันดับโรงเรียน
 - **นักเรียนย้อนหลัง** = ผลรวมนักเรียนรายชั้นในข้อมูลโรงเรียนเอกชนของ สช. ภาคเรียน 1–2 ปีการศึกษา 2565–2567 ไม่ใช่ตัวเลขปี 2569 ภาคเรียนที่ไม่มีค่าแสดง “—”
+- **นักเรียนตามเวลา** (0.7.0) = นักเรียนที่ CityMETER production รายงานต่อปี นับตามที่ตั้งโรงเรียน ทุกขนาด สองเส้นแยกกัน: สังกัด สพฐ. 2550–2569 (นิยามเดียวตลอด 20 ปี) และทุกสังกัด 2565–2569 (production เริ่มรายงานสังกัดอื่นปี 2565 จึงไม่ต่อกับเส้น สพฐ.) เทียบกับพื้นที่ที่ใหญ่กว่าในช่วงปีเดียวกัน (อำเภอ → จังหวัด → ประเทศ) ปีที่ไม่มีแถวโรงเรียนของพื้นที่ในคำตอบเป็น “ไม่มีข้อมูล” แสดงเฉพาะตัววัดนักเรียนและเมื่อไม่มีตัวกรองที่ตัดบางโรงเรียนออก (§15)
 - **หลักสูตรและการรับรอง** = ตามที่ชีตสรุปจากหน้าโรงเรียน (โรงเรียนนานาชาติ)
 - **ประกาศปิด** = โรงเรียนประกาศปิดเอง มีวันที่และลิงก์ประกาศ ยังอยู่ในชุดข้อมูลเหมือนทะเบียน
 - **คู่เทียบ** = สถานศึกษาประเภทเดียวกัน ที่เปิดสอนระดับชั้นเดียวกันอย่างน้อยหนึ่งระดับ (เมื่อทราบระดับชั้นของโรงเรียน ไม่เช่นนั้นใช้ประเภทอย่างเดียว) ในระยะตรง 2 กม. เรียงใกล้ก่อน เป็นรายชื่อเริ่มต้นสำหรับเทียบ ไม่ใช่โรงเรียนแข่งขันที่ยืนยันแล้ว หรือเขตพื้นที่บริการ
@@ -41,6 +42,7 @@ are fixtures, not constants.
 | Research master “CityMETER School Thailand — Research Master 2026-10-31” (registry `research.TH.school`, Google Sheets, last modified 2026-11-01T21:09:22Z) | The CityMETER School 2026 baseline curated by the research team from the production school layer (`https://landometer.com/v3/citymeter?d=school`, source code theshifters/landometer) and public sources: OPEC (สช.) school profiles and private-school statistics, the ONESQA open-data catalogue, schools' own fee pages | Only the fields of §2–7 of the rows, each tab bound by a hash (`meta.tabs`); never the sheet, its cells or its address |
 | Tabs read | `02_SCHOOLS` (35,252) · `03_CHILD_CENTERS` (5,576) · `99_SOURCE_2026` (40,828 source records) · `01_AFFILIATIONS` (16) · `15_RESEARCH_COVERAGE` (OPEC links) · `16_ENROLMENT` (OPEC semester snapshots) · `20_SCHOOL_FEES` (per-grade tuition) · `10_SOURCES` | — |
 | CityMETER production base info (public read-only API, `base/info/lv0` and `lv1/{province}`) | Province and district codes, Thai names, areaSqm | Receipts only (`data/boundary-receipts.json`, 78 responses read 2026-11-05, every body byte-identical to the CityMETER · Hotel read of 2026-11-01) |
+| CityMETER production school answers (`school/info/lv0` and `school/info/lv1/{province}`, read 2026-12-13, 78 responses) | Students per year by affiliation and size class for the country, each province and each district (§15) | Per-area totals only (`data/trend/`); the raw answers stay outside the repository, their bytes and SHA-256 in `data/trend/students-receipts.json` |
 | English district names | OpenGISData-Thailand `districts.geojson` @ `fafcea1` (CC BY 4.0, DOPA-credited; SHA-256 in `data/area-index.json → metadata.englishNames`), joined by production district code; read on the English page and in search, never as a boundary | Yes (the names, in `data/area-index.json`) |
 | District outlines | `data/frames/{CODE}.json` (production SUBDISTRICT geometry dissolved to districts, from montri-th/pharmacy, as in Hotel) | Yes (display geometry) |
 | CityMETER · Transit | Rail stations (montri-th/transit @5f5232d0, `data/transit.json` SHA-256 0916636a…, release `transit-data-2026-10-31-r1`) | The stations the page draws or names (`stations`) |
@@ -234,6 +236,9 @@ python3 -I scripts/adapt-building-units.py --hotel <montri-th/hotel checkout> --
 # 5. Learning services (0.2.0): tabs 27–29 of the same read, 02_SCHOOLS of the schools' read (overlap check)
 python3 -I scripts/build-learning.py --tabs <tabs dir> --base-tabs <schools' tabs dir> --index data/area-index.json \
   --frames data/frames --transit <montri-th/transit checkout> --schools data/schools.json --out .
+# 6. Students over time (0.7.0, §15): production's school answers and the hub's area crosswalk (TS-04)
+CITYMETER_API_BASE=<production api base> python3 -I scripts/build-trend.py --fetch --crosswalk <hub>/.cache/crosswalk
+python3 -I scripts/build-trend.py --check --crosswalk <hub>/.cache/crosswalk
 npm test
 ```
 
@@ -271,3 +276,43 @@ SHA-256 of each tab in `meta.tabs`) and stops on any failure:
   Symbols: one filled ring (LDS series 8) per record with a pin at the 200-student size (no student count); no star.
 - **Not copied** (`meta.excludedFields`): the OPEC code as a field, addresses, raw points that failed the check,
   administrative codes, PDC codes, review groups and reasons, Playground ids and links, the held and outside codes.
+
+## 15. Students over time — นักเรียนตามเวลา (0.7.0)
+
+Time-series plan TS-10 in the hub's `docs/time-series`: the first demo to show the trend panel of citymeter-shell 0.7.0
+(`js/shell/trend.js`, `trend.css`), on the owner's approval of the plan and of TS-10 as its first pilot.
+
+- **Source**: CityMETER production's school answers, read 2026-12-13 with GET only — `school/info/lv0` (the country and
+  the 77 provinces) and `school/info/lv1/{province}` for each province (its districts). Each row is one year, one
+  affiliation (`typeId`) and one size class with its `totalStudent`. The country answer is byte-identical to the one read
+  on 2026-12-12 for the plan. `scripts/build-trend.py` keeps the raw answers in `.cache/` (about 217 MB, not committed)
+  and writes `data/trend/students-receipts.json`: the bytes, SHA-256 and time of every answer.
+- **Two files, never joined**: `students-obec.json` — students in OBEC schools (`typeId` 111), 2007–2026 (2550–2569), one
+  definition for twenty years; `students-all.json` — students in every affiliation production reports (`typeId`
+  101–116), 2022–2026. Before 2022 production reports OBEC schools only, so the national count of every affiliation
+  starts at 10.9 million in 2022 against 6.6 million OBEC students: a change of definition, which is why the two are two
+  lines and never one. Every size class is summed (XS · S · M · L · XL · Many · Unknown).
+- **Areas**: the country (`TH`), the 77 provinces and the 928 districts of `data/area-index.json`, addressed as the shell
+  does (`KKN`, `KKN/D/4018`). Production keys its answers by area UUID; the hub's crosswalk (TS-04) turns them into
+  addresses by code, never by a name, and every district of the area index is placed.
+- **Location, not residence**: a student counts where the school stands.
+- **Missing is never 0**: a year in which production has no school row for an area is `no_data` with no number —
+  Bueng Kan and its districts in 2013–2014, and three Bangkok districts (1018, 1031, 1043) that have no OBEC school in any
+  year; those three show the line of every affiliation alone.
+- **Checks that stop the build**: in every year of both files the districts of a province add up to the province and the
+  provinces to the country; the national OBEC count is 8,001,104 in 2007 and 6,165,852 in 2026 (the plan's acceptance,
+  read from production on 2026-12-12). `tests/trend-view.test.js` repeats the sums on the committed files.
+- **Page**: on the students measure, in the overview (the country, or the province of the province filter) and on a
+  district, under “นักเรียนตามเวลา”: the OBEC sentence (the figure, the first year of the range, the larger area over the
+  same years, the direction word with its counts), the line against the larger area as an index (first year = 100), the
+  badge, the table behind “ดูเป็นตาราง” and the range chips (1 · 5 · 10 years and all; ten years by default), then every
+  affiliation since 2565 as its own line. The direction rule is the plan's §4.4, the same in every demo: the latest year
+  against the first year of the range, every year measured; ±2 % is ทรงตัว; ต่อเนื่อง · เป็นส่วนใหญ่ · ขึ้นลงสลับ with
+  their counts. Nothing is drawn after the last measured year. Not shown with a filter that narrows the schools (a
+  group, an affiliation, a level, a size, a search): the files count every school, so the panel would set two scopes
+  side by side. The section names its source in the view's one provenance line (“ทะเบียนนักเรียน CityMETER production
+  อ่าน …”). `t` in the address (a year) is kept and marked on the chart.
+- **Not claimed**: a trend is what production reports, not a forecast and not a reason a school opens or closes; the
+  readings never say why a count changed.
+- **Not yet**: subdistricts (the page opens provinces and districts only) and the private-school semester history of
+  OPEC as a series of its own (the plan's TS-10 step 5) — each per school already reads in the school panel.
