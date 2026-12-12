@@ -112,17 +112,28 @@ export const ADMIN_TH = Object.freeze({
  * `data-prov`, its word for screen readers), then the method link. Rail, OPEC, ONESQA, fee and terrain sources join
  * the source part when the view shows them.
  */
-export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, opec = false, onesqa = false, fees = false, learn = false, learnOnly = false, provider = false} = {}) {
+export function provenance(ctx = {}, boundary = '', {rail = false, terrain = false, opec = false, onesqa = false, fees = false, learn = false, learnOnly = false, provider = false, trend = ''} = {}) {
   const meta = ctx.meta || {};
   // Learning views (0.2.0) read the OPEC nonformal-school register of the same research master (tabs 27–29).
   const sources = [learnOnly ? '' : 'CityMETER School 2569', learn || learnOnly ? 'ทะเบียนโรงเรียนนอกระบบ สช. (เรียนเสริม)' : '', provider ? 'ผู้ให้บริการ' : '',
     opec ? 'สช. (OPEC)' : '', onesqa ? 'สมศ. (ONESQA)' : '', fees ? 'ประกาศค่าเรียนของโรงเรียน' : '',
     rail ? `CityMETER Transit ${thaiDate(meta.context?.rail?.asOf || '')}`.trim() : '',
-    terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : ''].filter(Boolean);
+    terrain ? `SRTM 30 ม. (2543)${ctx.osmDate ? ` · OSM ${thaiDate(ctx.osmDate)}` : ''}` : '',
+    // Students over time (TS-10): the trend files name their own source and the day they were read.
+    trend].filter(Boolean);
   return `<p class="hint panel-foot provenance"><span class="prov-part" data-prov="dataset">${pic('dataset')}<span class="sr-only">ชุดข้อมูล </span>CityMETER School</span> <span class="prov-part" data-prov="source"><span class="sr-only">แหล่ง</span>จาก ${esc(sources.join(' · '))}</span><span class="prov-part" data-prov="date">${pic('date')}<span class="sr-only">ตรวจ </span>${esc(thaiDate(meta.checkedOn || ''))}</span><span class="prov-part" data-prov="boundary">${pic('area')}<span class="sr-only">ขอบเขต </span>${esc(boundary)}</span><span class="prov-part prov-method"><a href="${METHOD_URL}" target="_blank" rel="noopener">วิธีนับ</a></span></p>`;
 }
 
 /* ---------- shared fragments ---------- */
+
+/**
+ * Students over time (TS-10): the readings js/trend-view.js composed for this place, under one heading. Nothing when the
+ * view has none (another measure, a narrowing filter, or the files not loaded yet).
+ */
+export const trendSection = ctx => (ctx?.trend?.html
+  ? `<section class="panel-section trend-section"><div class="section-heading">${heading('students', 'นักเรียนตามเวลา')}<span class="hint">คน</span></div>${ctx.trend.html}</section>`
+  : '');
+const trendOf = ctx => (ctx?.trend?.html ? ctx.trend.source : '');
 
 /** Bars per school group in the group's series colour + shape cue; value = the measure. */
 function groupBars(byGroup, unit) {
@@ -355,7 +366,7 @@ export function renderOverview({insight, summary, overview, focusMode = 'auto', 
   const affs = overview.affs.length && !affCard ? `<section class="panel-section"><div class="section-heading">${heading('aff', `สังกัดที่มี${unit.subject}มากที่สุด`)}<span class="hint"><button type="button" class="link-button" data-action="open-charts" data-value="affs">ดูทุกสังกัด</button></span></div>${affChips(overview.affs, unit)}</section>` : '';
   const rail = stationRanking(stations, unit, {title: `สถานีที่มี${unit.subject}รอบ ๆ มากที่สุด`});
   const learn = learning?.count ? learningTeaser(learning, scopeText) : '';
-  return `${affCard}${aha}${metrics}${provinceList}${ranking}${rail}${mix}${levels}${sizes}${affs}${learn}${affCard ? '' : actionBar({kind: 'overview', province: province ? provinceName(province) : ''})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within), learn: Boolean(learn)})}`;
+  return `${affCard}${aha}${metrics}${provinceList}${ranking}${rail}${trendSection(ctx)}${mix}${levels}${sizes}${affs}${learn}${affCard ? '' : actionBar({kind: 'overview', province: province ? provinceName(province) : ''})}${provenance(ctx, scopeText, {rail: Boolean(rail || insight.rail?.focus?.within), learn: Boolean(learn), trend: trendOf(ctx)})}`;
 }
 
 /* ---------- Empty selections (EVID-05) ---------- */
@@ -395,9 +406,9 @@ export function renderArea(p, classOf, ctx = {}) {
     </section>
 `;
   const boundary = `${place} ${prov}`;
-  if (!p.count) return `${head}${provenance(ctx, boundary)}`;
+  if (!p.count) return `${head}${trendSection(ctx)}${provenance(ctx, boundary, {trend: trendOf(ctx)})}`;
   const affs = p.affs.length ? `<section class="panel-section"><div class="section-heading">${heading('aff', 'สังกัด')}<span class="hint">${esc(unit.one)}</span></div>${affChips(p.affs, unit)}</section>` : '';
-  return `${head}    <section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภทสถานศึกษา')}<span class="hint">${esc(unit.one)}</span></div>${groupBars(p.byGroup, unit)}</section>
+  return `${head}${trendSection(ctx)}    <section class="panel-section"><div class="section-heading">${heading('segment', 'ประเภทสถานศึกษา')}<span class="hint">${esc(unit.one)}</span></div>${groupBars(p.byGroup, unit)}</section>
     <section class="panel-section"><div class="section-heading">${heading('level', 'ระดับชั้นที่เปิดสอน')}<span class="hint">แห่ง</span></div>${levelBars(p.levels)}</section>
     <section class="panel-section"><div class="section-heading">${heading('students', 'ขนาด')}<span class="hint">แห่ง</span></div>${sizeBars(p.sizes)}${feeLine(p.fees)}</section>
     ${stationRanking(p.stations, unit, {title: 'สถานีใกล้สถานศึกษา'})}
@@ -405,7 +416,7 @@ export function renderArea(p, classOf, ctx = {}) {
     ${learningSection(p.learning, {place})}
     <section class="panel-section"><div class="section-heading">${heading('school', 'สถานศึกษา')}<span class="hint">เรียงตามนักเรียน</span></div>${schoolList(p.rows.slice(0, listLimit))}
       ${p.count > listLimit ? moreButton(p.count) : ''}</section>
-    ${provenance(ctx, boundary, {rail: Boolean(p.rail?.base), learn: Boolean(p.learning?.count)})}`;
+    ${provenance(ctx, boundary, {rail: Boolean(p.rail?.base), learn: Boolean(p.learning?.count), trend: trendOf(ctx)})}`;
 }
 
 /* ---------- Station (CityMETER · Transit) ---------- */
