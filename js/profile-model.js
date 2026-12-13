@@ -131,7 +131,7 @@ export function buildBuildingProfile(sel, index, groups) {
   const rows = [...sel.rows].sort(listOrder);
   const area = index.byId.get(rows[0].area) || null;
   const areaIds = [...new Set(rows.map(r => r.area))];
-  return {key: sel.key, kind: sel.kind || 'osm', rows, count: rows.length, students: sum(rows, 'students'), studentsUnknown: rows.filter(r => !r.students).length,
+  return {key: sel.key, kind: sel.kind || 'osm', heightFrom: sel.heightFrom || '', rows, count: rows.length, students: sum(rows, 'students'), studentsUnknown: rows.filter(r => !r.students).length,
     area, areaCount: areaIds.length, words: levelWords(rows[0].province), height: Number.isFinite(sel.height) ? sel.height : null,
     affs: affsIn(rows, 6), ...mixOf(rows, groups)};
 }
@@ -250,7 +250,7 @@ export function buildLearningBuilding(sel, index, services = []) {
   if (!sel?.rows?.length) return null;
   const rows = [...sel.rows].sort(learningOrder);
   const area = index.byId.get(rows[0].area) || null;
-  return {key: sel.key, kind: sel.kind || 'osm', rows, count: rows.length, area, areaCount: new Set(rows.map(r => r.area)).size,
+  return {key: sel.key, kind: sel.kind || 'osm', heightFrom: sel.heightFrom || '', rows, count: rows.length, area, areaCount: new Set(rows.map(r => r.area)).size,
     words: levelWords(rows[0].province), height: Number.isFinite(sel.height) ? sel.height : null, services: serviceMixOf(rows, services)};
 }
 
