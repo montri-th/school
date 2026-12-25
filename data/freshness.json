@@ -1,0 +1,15 @@
+{
+ "schema": "citymeter-freshness/1",
+ "demo": "school",
+ "builtOn": "2026-12-26",
+ "sources": [
+  {"id": "school-roster", "th": "รายชื่อสถานศึกษา นักเรียน และครู ปี 2569 · CityMETER", "en": "Schools, students and teachers, the 2026 roster · CityMETER", "cycle": "yearly", "newest": "2026", "readOn": "2026-11-05", "lateAfterDays": 550, "lane": "B", "uses": ["count", "map", "answer", "ranking"], "from": {"newest": "data/schools.json#meta.sourceYear", "readOn": "data/schools.json#meta.readOn", "cycle": "hub:docs/time-series/plan.json#dataContracts.productionSeries[id=PS-SCH].mode = YEAR"}},
+  {"id": "students", "th": "นักเรียนรายปีการศึกษา · CityMETER", "en": "Students by academic year · CityMETER", "cycle": "yearly", "newest": "2026", "readOn": "2026-12-13", "lateAfterDays": 550, "lane": "A", "uses": ["students-obec", "students-all"], "from": {"newest": "data/trend/students-obec.json#areas.TH|measured", "readOn": "data/trend/students-obec.json#source.retrievedAt", "cycle": "DATA_METHOD.md: “Students per year”"}, "files": ["data/trend/students-all.json"]},
+  {"id": "private-students", "th": "นักเรียนโรงเรียนเอกชนรายภาคเรียน · สช.", "en": "Private-school students by semester · Office of the Private Education Commission", "cycle": "yearly", "newest": "2024", "readOn": "2026-10-31", "lateAfterDays": 550, "lane": "B", "uses": ["history-list"], "from": {"newest": "data/schools.json#history[-1]|be", "readOn": "data/schools.json#meta.checkedOn", "cycle": "DATA_METHOD.md: “semesters 1–2 of”"}},
+  {"id": "quality", "th": "ผลประเมินภายนอกรายปีงบประมาณ · สมศ.", "en": "External assessment by fiscal year · ONESQA", "cycle": "yearly", "newest": "2024", "readOn": "2026-10-31", "lateAfterDays": 550, "lane": "B", "uses": ["quality-list"], "from": {"newest": "data/schools.json#cols.qy[*]|max|be", "readOn": "data/schools.json#meta.checkedOn", "cycle": "DATA_METHOD.md: “ปีงบ 2564–2567”"}},
+  {"id": "fees", "th": "ประกาศค่าเล่าเรียนของโรงเรียน", "en": "Tuition the schools announce", "cycle": "yearly", "newest": "2026", "readOn": "2026-10-31", "lateAfterDays": 550, "lane": "B", "uses": ["fact-line", "fee-list"], "from": {"newest": "data/schools.json#fee.*.year|/(20\\d\\d)/|max", "readOn": "data/schools.json#meta.checkedOn", "cycle": "DATA_METHOD.md: “annual tuition”"}},
+  {"id": "learning-places", "th": "ทะเบียนโรงเรียนนอกระบบ (เรียนเสริม) · สช.", "en": "Register of non-formal schools · Office of the Private Education Commission", "cycle": "unknown", "newest": null, "readOn": "2026-10-31", "lateAfterDays": null, "lane": "B", "uses": ["count"], "from": {"readOn": "data/learning.json#meta.checkedOn"}},
+  {"id": "rail-stations", "th": "สถานีรถไฟฟ้า · CityMETER Transit", "en": "Rail stations · CityMETER Transit", "cycle": "round", "newest": "2026-10-31", "readOn": null, "lateAfterDays": 365, "lane": "B", "uses": ["aha-rail", "rail-compare", "action=select-station"], "from": {"newest": "data/schools.json#meta.context.rail.asOf", "cycle": "DATA_METHOD.md: “transit-data-”"}}
+ ],
+ "noFigures": {"data/area-index.json": "outlines and names of areas and lines", "data/provinces.geojson": "outlines and names of areas and lines"}
+}
