@@ -39,6 +39,8 @@ const bold = (one, many) => (el, t) => t.plural(el.querySelector('strong')?.text
 
 export default {
   exact: {
+    'อาคาร:': 'Buildings:',
+    '| อาคาร:': '| Buildings:',
     // Page and header
     'นักเรียนกระจุกอยู่ตรงไหน และรอบแปลงมีโรงเรียนแบบไหน': 'Where are students concentrated, and what kinds of school are around a site?',
     'นักเรียนกระจุกอยู่ตรงไหน และรอบแปลงมีโรงเรียนแบบไหน — แผนที่ 3 มิติของสถานศึกษาทั่วประเทศ ระดับเขต/อำเภอ': 'Where are students concentrated, and what kinds of school are around a site? A 3D map of schools nationwide, by district',

@@ -138,6 +138,17 @@ Sizes are CityMETER production's SchoolSize bands of the recorded students (§�
 - **Programmes** (149 schools): `curriculum_summary` and `accreditation_summary` as written, one chip per item.
 - **Closure** (1 school): `operating_status` with the school's own announcement (date and link); the row stays.
 
+## 6s. Subdistricts (แขวง/ตำบล)
+
+A district opens into its subdistricts: `at=BKK/S/103902`. The codes, the names and the outlines are those CityMETER · Administrative Area publishes (`../administrativearea/data/subdistricts/<CODE>.json`, format `citymeter-subdistricts/1`), read by relative URL one province at a time and never copied here. They are frames for navigation and counting, not an official boundary certificate.
+
+- **Where a record stands.** A record stands where its own point stands; one whose point lies in another district than the one it is counted in stays with its district. Nothing is placed by the name of a place or by an address, and no record is moved to another district.
+- **This release.** 33,021 of 40,828 records stand in a subdistrict (80.9%). The others: 7,750 have no usable point; 5 lie outside every outline of their province; 52 have a point in another district than the one they are counted in.
+- **The sum.** The subdistricts of a district plus “ไม่ระบุแขวง/ตำบล” are the figure the page shows for the district, in each measure the level opens for (`tests/sublevel.test.js`).
+- **Not known is not zero.** A subdistrict without a record reads as none only when every record of the district has a place; otherwise it is hatched, because one of them may stand there. Records whose value nobody recorded add nothing and are named apart.
+- **Measures.** It opens by students and by schools; by learning services the page stays at districts, because 680 of those 3,495 records have a usable point (19%).
+- **Colours and figures.** The page's own scale over the subdistricts of the open district (`js/sublevel.js` gives `buildAreaModel` and the district panel an index of subdistricts). No figure per square kilometre.
+
 ## 7. Context from the same registry (straight lines, build time)
 
 Rail: for every row with a point, the nearest operating station of CityMETER · Transit and the nearest station under
