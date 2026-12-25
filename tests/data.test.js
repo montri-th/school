@@ -88,6 +88,18 @@ test('membership: every row sits in an existing production district of its own p
   for (const k of ['source', 'name', 'province']) assert.equal(by[k] || 0, raw.meta.counts[`admin.${k}`] || 0, k);
 });
 
+test('the point review (0.7.15): a corrected school stands on the point its own office publishes and says so; the former point is kept in the notes', () => {
+  const {raw, data} = load(), rule = readJSON('scripts/point-review.json'), byId = new Map(data.rows.map(r => [r.id, r]));
+  assert.deepEqual(raw.meta.points.review, {readOn: rule.readOn, corrected: rule.corrections});
+  for (const c of rule.corrections) {
+    const r = byId.get(c.key);
+    assert.deepEqual([r.latitude, r.longitude, r.coordRole], [...c.to, rule.role], c.key);
+    assert.match(c.checkedOn, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(c.source.startsWith('https://') && c.basis.length > 20);
+  }
+  assert.equal(data.rows.filter(r => r.coordRole === rule.role).length, rule.corrections.length);
+});
+
 test('points are the sheet’s checked registry points, inside Thailand, with their role; never invented', () => {
   const {raw, data} = load();
   const pts = data.rows.filter(hasPoint);
