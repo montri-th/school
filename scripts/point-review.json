@@ -1,0 +1,11 @@
+{
+ "schema": "citymeter-school-point-review/1",
+ "readOn": "2026-12-26",
+ "role": "จุดของ สพฐ. (OBEC)",
+ "corrections": [
+  {"key": "63e1b7ad-4e6b-476c-9674-1576761c5a6d", "from": [7.37356, 99.309258], "to": [7.373538, 99.304361], "checkedOn": "2026-11-28", "source": "https://info.bopp.go.th/",
+   "basis": "the point the Office of the Basic Education Commission publishes for the school; the former register point stood 540 m away"},
+  {"key": "785b3e4c-8309-4952-be23-1f7a35a0ff90", "from": [10.094317, 99.82471], "to": [10.086709, 99.825778], "checkedOn": "2026-11-28", "source": "https://info.bopp.go.th/",
+   "basis": "the point the Office of the Basic Education Commission publishes for the school; the former register point stood 854 m away, outside every district outline"}
+ ]
+}

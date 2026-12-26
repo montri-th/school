@@ -379,6 +379,7 @@ export default {
     'CityMETER School (ชุดข้อมูลโรงเรียนของ CityMETER production ปี 2569)': 'CityMETER School (the school dataset of CityMETER production, 2026)',
     'จุดทะเบียน สช. (OPEC)': 'OPEC register point',
     'จุดทะเบียน สมศ. (ONESQA)': 'ONESQA register point',
+    'จุดของ สพฐ. (OBEC)': 'OBEC point',
     // Affiliations (data affiliations[].th, short)
     'กรมกิจการเด็กและเยาวชน': 'Department of Children and Youth',
     'กรมส่งเสริมการปกครองท้องถิ่น': 'Department of Local Administration',

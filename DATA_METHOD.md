@@ -96,6 +96,11 @@ details. 33,078 rows (81%) have a point, 6 decimals. A point is a registry point
 site; a row without one counts in its district, lists, ranks and charts, never as a pin. Rows without a point are
 mostly child development centres (3,934 of 5,576).
 
+**Corrected points (0.7.15, read 26 December 2026).** Two island schools stand on the point the Office of the Basic Education
+Commission publishes for them (info.bopp.go.th, checked 28 November 2026) instead of their former register point: บ้านเกาะมุกด์
+(540 m) and บ้านเกาะเต่า (854 m; the former point stood outside every district outline). `scripts/point-review.json` names both points and
+`scripts/apply-points.py` writes them; `meta.points.review` keeps the former ones.
+
 ## 5. Groups, affiliations, levels, sizes
 
 Groups (`groups`, presentation only; DATAVIZ-05 series by stable id, `js/cues.js#GROUP_SERIES`):
@@ -143,7 +148,7 @@ Sizes are CityMETER production's SchoolSize bands of the recorded students (§�
 A district opens into its subdistricts: `at=BKK/S/103902`. The codes, the names and the outlines are those CityMETER · Administrative Area publishes (`../administrativearea/data/subdistricts/<CODE>.json`, format `citymeter-subdistricts/1`), read by relative URL one province at a time and never copied here. They are frames for navigation and counting, not an official boundary certificate.
 
 - **Where a record stands.** A record stands where its own point stands; one whose point lies in another district than the one it is counted in stays with its district. Nothing is placed by the name of a place or by an address, and no record is moved to another district.
-- **This release.** 33,021 of 40,828 records stand in a subdistrict (80.9%). The others: 7,750 have no usable point; 5 lie outside every outline of their province; 52 have a point in another district than the one they are counted in.
+- **This release.** 33,022 of 40,828 records stand in a subdistrict (80.9%). The others: 7,750 have no usable point; 4 lie outside every outline of their province; 52 have a point in another district than the one they are counted in.
 - **The sum.** The subdistricts of a district plus “ไม่ระบุแขวง/ตำบล” are the figure the page shows for the district, in each measure the level opens for (`tests/sublevel.test.js`).
 - **Not known is not zero.** A subdistrict without a record reads as none only when every record of the district has a place; otherwise it is hatched, because one of them may stand there. Records whose value nobody recorded add nothing and are named apart.
 - **Measures.** It opens by students and by schools; by learning services the page stays at districts, because 680 of those 3,495 records have a usable point (19%).
