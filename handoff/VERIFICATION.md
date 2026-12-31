@@ -1,5 +1,7 @@
 # CityMETER School — verification
 
+**Release 0.7.17 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. No data file changes. This demo's own tests pass.
+
 ## Release 0.2.0 — learning services
 
 Release 0.2.0 (cache tag `20261106-r2`; `-r1` was the first deploy of the day, see §5), built 2026-11-06 on the owner's request of the same day (“เพิ่ม … 27_LEARNING_SERVICES
