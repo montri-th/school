@@ -1,11 +1,12 @@
 # CityMETER School — verification
 
+**Release 0.7.18 (2026-12-31, cache tag `20261231-r5`):** citymeter-shell 0.12.0: how much the page is used is counted in totals, without knowing who; a line under the answer says what is counted and turns it off. No data file changes. This demo's own tests pass.
+
 **Release 0.7.17 (2026-12-31, cache tag `20261231-r1`):** citymeter-shell 0.11.0: a name typed opens what it means, every view has a short link to send, a place can be kept and set beside another, and the market section says its findings as cards with the people who live round a point. No data file changes. This demo's own tests pass.
 
 ## Release 0.2.0 — learning services
 
-Release 0.2.0 (cache tag `20261106-r2`; `-r1` was the first deploy of the day, see §5), built 2026-11-06 on the owner's request of the same day (“เพิ่ม … 27_LEARNING_SERVICES
-และข้อมูลที่อัพเดทเพิ่มมาในชีทด้วย”; the district level, the third measure and checked pins chosen by the owner). Tabs
+Release 0.2.0 (cache tag `20261106-r2`; `-r1` was the first deploy of the day, see §5), built 2026-11-06 on the owner's request of the same day (add 27_LEARNING_SERVICES and the latest spreadsheet updates; the district level, the third measure and checked pins chosen by the owner). Tabs
 27–29 of the research master were read cell by cell on 2026-11-06; the school tabs read again the same day differ from the
 5 Nov read only in how 97 multi-link cells render their line breaks and in one no-break space (DATA_METHOD.md §12), so
 `data/schools.json` is byte-identical to 0.1.0. Everything 0.1.0 verified below stands; this part covers what 0.2.0 adds.

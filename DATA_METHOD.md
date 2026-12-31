@@ -8,7 +8,7 @@ are fixtures, not constants.
 
 ## วิธีนับ — อ่านตัวเลขในหน้าอย่างไร
 
-หน้าจอไม่มีคำเตือน (กติกาเดียวกับ CityMETER · Hotel ที่เจ้าของตั้งไว้ 1 พ.ย. 2569: “ไม่มี caveats เลย”) ทุกบรรทัดที่มาท้ายหน้ามีลิงก์ “วิธีนับ” มาที่นี่ ขอบเขตของตัวเลขอยู่ตรงนี้ที่เดียว
+หน้าจอไม่มีคำเตือน (กติกาเดียวกับ CityMETER · Hotel ที่เจ้าของตั้งไว้ 1 พ.ย. 2569: งดข้อความเตือนบนจอ) ทุกบรรทัดที่มาท้ายหน้ามีลิงก์ “วิธีนับ” มาที่นี่ ขอบเขตของตัวเลขอยู่ตรงนี้ที่เดียว
 
 - **นักเรียน** = จำนวนนักเรียนที่ CityMETER School บันทึกในปี 2569 (`student_count`) รวมต่อพื้นที่ ศูนย์พัฒนาเด็กเล็กนับเด็กที่ลงทะเบียน ไม่ใช่จำนวนที่นั่งที่รับได้ อัตราการเข้าเรียน หรือจำนวนเด็กในวัยเรียนของพื้นที่ สถานศึกษาที่ไม่ทราบจำนวนนักเรียนไม่นับเป็น 0 คน (แท่ง “ไม่ทราบ” ลายทแยง และ “—” ในช่องตัวเลข)
 - **แห่ง** = สถานศึกษาหนึ่งรายการตามทะเบียน (หนึ่ง UUID ของ CityMETER School 2569) ยังไม่ได้ตรวจภาคสนามว่ายังเปิดสอนอยู่ ชุดข้อมูลเป็น research master ไม่ใช่สำมะโนโรงเรียน
@@ -187,7 +187,7 @@ Never: walking time, travel time, a school zone (เขตพื้นที่�
 ## 9. Colour and categorical rules
 
 The district and province fills use LI `li.supply` (students) and LDS `count` (records), all 41 samples, the same HEX on
-both themes (owner standing rule “Color scale ขอให้ใช้ 41 scales ตาม LDS เสมอ”). EVID-05: measured (a sample) ·
+both themes (owner standing rule always use all 41 LDS colour samples). EVID-05: measured (a sample) ·
 measured_zero (no record under the filters: sample 0 + the zero outline; every district holds at least one record
 without filters) · no_data (students only: records with no known count → hatch). Groups bind to LDS series by stable id
 with their shape cue (circle สพฐ. · square เอกชน · triangle นานาชาติ · diamond ท้องถิ่น · cross อาชีวะ · hexagon สกร. ·
@@ -338,4 +338,8 @@ Time-series plan TS-10 in the hub's `docs/time-series`: the first demo to show t
 - **A name typed.** The list under the search box is made in the browser from the data of this page (`js/find.js`) and from the names of provinces, districts and subdistricts of CityMETER · Administrative Area (`data/market/names.json`). A name written another way, on the other keyboard layout or with a word one or two keys off is still found; a guess stands apart under its own heading. A press opens the view the name means, and nothing in the data changes.
 - **The building of a pin.** While nothing is open, a close view colours the building each point stands in, else the nearest one within 25 m. Footprints are OpenStreetMap, or CityMETER Building V4 where the unit rules say so. It does not confirm that the place occupies that building. CityMETER’s buildings are waited for 2.5 seconds at most; until they come, or when the service does not answer, OpenStreetMap’s are drawn in their place.
 - **People round a point.** About how many people live within a distance of a point comes from CityMETER · Resident: the registered people of November 2026, shared over the buildings that should be homes, in squares of about 180 m. It is an estimate, rounded to two figures. It says nothing about who passes by, who buys, or tenants and workers registered elsewhere.
-- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser. Nothing is sent anywhere.
+- **Kept places.** A place kept with «เก็บ» stays in the reader's own browser; which place it is, is never sent.
+
+## Counting the use of the page (release 0.7.18)
+
+When the page is left, one line of numbers goes to citymeter.pages.dev itself: which page, its language, a small or a wide screen, opened from another page of the site, by a link or by itself, first time, again or often, the seconds it was on screen, and how many times something was opened, found by typing, shared, kept, compared or followed (`js/shell/tally.js` holds the whole list). There is no name of a place in it, no words typed, no address, no code for a reader or a device, and no cookie; nothing ties one line to another. The lines are kept for up to three months, and totals after that. A line under the answer says so and turns it off for that browser; a browser that asks not to be tracked is not counted, and neither is a copy of the page on another site.
